@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar Example</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #111;
+      color: white;
+      height: 100vh;
+      transition: width 0.3s;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 70px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sidebar ul li:hover {
+      background: #333;
+    }
+
+    .sidebar ul li span {
+      margin-left: 10px;
+    }
+
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* Toggle Button */
+    .toggle-btn {
+      position: absolute;
+      top: 20px;
+      left: 260px;
+      cursor: pointer;
+      background: #111;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      transition: left 0.3s;
+    }
+
+    .collapsed + .toggle-btn {
+      left: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <h2>MyApp</h2>
+    <ul>
+      <li>🏠 <span>Home</span></li>
+      <li>👤 <span>Profile</span></li>
+      <li>⚙️ <span>Settings</span></li>
+      <li>🚪 <span>Logout</span></li>
+    </ul>
+  </div>
+  
+
+  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+  <!-- <div class="content">
+    <h1>Welcome to Dashboard</h1>
+    <p>This is the main content area.</p>
+  </div> -->
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("collapsed");
+    }
+  </script>
+</body>
+</html>

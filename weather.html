@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top right, #fce4ec, #f8bbd0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff0f5;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #d81b60;
+    }
+
+    .input-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .cityName {
+      padding: 10px;
+      width: 70%;
+      border-radius: 10px;
+      border: 1px solid #e91e63;
+      outline: none;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      margin-left: 10px;
+      border: none;
+      background-color: #e91e63;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .result {
+      margin-top: 10px;
+    }
+
+    .weatherText {
+      font-size: 18px;
+      color: #880e4f;
+    }
+
+    .icon {
+      font-size: 50px;
+      color: #f06292;
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <!-- Font Awesome for Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>🌸 Weather for You</h2>
+    <div class="input-box">
+      <input type="text" class="cityName" placeholder="Enter your city name" />
+      <button class="btn">
+        <i class="fas fa-search"></i> Search
+      </button>
+    </div>
+    <div class="result">
+      <i class="fas fa-cloud-sun icon"></i>
+      <h3 class="weatherText">Type a city name and hit search!</h3>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    let cityName = document.querySelector(".cityName");
+    let btn = document.querySelector(".btn");
+    let text = document.querySelector(".weatherText");
+
+    btn.addEventListener("click", weather);
+
+    function weather() {
+      const city = cityName.value.trim();
+      if (!city) {
+        text.textContent = "Please enter a city name 🌸";
+        return;
+      }
+
+      axios
+        .get(
+          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=560dc8bfa2794a7872a2c953177e7dd9&units=metric`
+        )
+        .then(function (response) {
+          const temp = response.data.main.temp;
+          const weatherDesc = response.data.weather[0].description;
+          text.textContent = `☀️ ${city.toUpperCase()}: ${weatherDesc}, ${temp}°C`;
+        })
+        .catch(function (error) {
+          text.textContent = "City not found 😕";
+        });
+    }
+  </script>
+</body>
+</html>

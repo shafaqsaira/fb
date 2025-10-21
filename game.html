@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .a{
+            background-color: black;
+            height: 200px;
+        }
+        p{
+            color: white;
+        }
+        h2{
+            color: white;
+            text-align: center;
+        }
+        .b{
+            display: flex;
+            gap: 1060px;
+        }
+        .c{
+            background-color: black;
+            height: 370px;
+            display: flex;
+        }
+        .d{
+            padding: 40px;
+        }
+        .f{
+            margin-left: 500px;
+        }
+        .g{
+            width: 120pxpx;
+            height: 30px;
+            margin-left: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+       <div class="b">
+        <button class="g">Again!</button>
+        <p>Between 1 and 20</p>
+       </div>
+        <div>
+            <h2>Guess My Number!</h2>
+        </div>
+        <hr>
+    </div>
+    <div class="c">
+        <div class="d">
+            <input type="text" name="" id="num"><br>
+            <button class="g">check</button>
+        </div>
+        <div class="f">
+            <p>start guessing...</p><br>
+            <p class="score">Score: 20</p>
+            <p>Highscore</p>
+        </div>
+    </div>
+</body>
+<script>
+    let randnum = Math.trunc(Math.random()*20+1)
+    let btn = document.querySelector(".g")
+    let input = document.querySelector("#num")
+    let Scoretext = document.querySelector(".score")
+    let Score = 20
+</script>
+</html>

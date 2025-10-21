@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      .calculator-container {
+display: flex;
+justify-content: center;
+padding: 2rem;
+background: #f6cce3;
+}
+.calculator {
+background: #c2ecf3;
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 0 30px rgba(0,0,0,0.5);
+max-width: 400px;
+width: 100%;
+}
+.display input {
+width: 90%;
+height: 80px;
+background: #3a3a3a;
+border: none;
+border-radius: 10px;
+color: #fff;
+font-size: 2.5em;
+text-align: right;
+padding: 0 20px;
+margin-bottom: 20px;
+font-family: 'Segoe UI', sans-serif;
+}
+.buttons {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+}
+button {
+padding: 20px;
+font-size: 1.2em;
+border: none;
+border-radius: 10px;
+background: #3a3a3a;
+color: #f4f1f1;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+button:hover {
+background: #a69e9e;
+transform: scale(1.05);
+}
+.operator {
+background: #e168ab;
+color: #141212;
+font-size: 1.5em;
+}
+.operator:hover {
+background: #e168ab;
+}
+.func {
+background: #6bdaa8;
+font-size: 1.5em;
+color: #0f0e0e;
+}
+.func:hover {
+background: #6bdaa8;
+}
+.clear {
+background: #3ea0c1;
+color: #0f0e0e;
+font-size: 1.5em;
+}
+.delete {
+background: #414e93;
+color: rgb(244, 240, 240);
+font-size: 1.5em;
+}
+.equals {
+background: #167f30;
+grid-column: span 2;
+}
+@media (max-width: 480px) {
+.calculator {
+padding: 15px;
+}
+button {
+padding: 15px;
+font-size: 1em;
+}
+.display input {
+height: 60px;
+font-size: 2em;
+}
+}
+    </style>
+</head>
+<body>
+<!-- HTML -->
+<div class="calculator-container">
+<div class="calculator">
+<div class="display">
+<input type="text" id="result" readonly>
+</div>
+<div class="buttons">
+<!-- Scientific Functions -->
+<button class="func" onclick="addToDisplay('sin(')">sin</button>
+<button class="func" onclick="addToDisplay('cos(')">cos</button>
+<button class="func" onclick="addToDisplay('tan(')">tan</button>
+<button class="func" onclick="addToDisplay('log(')">log</button>
+<button class="func" onclick="addToDisplay('ln(')">ln</button>
+<button class="func" onclick="addToDisplay('√(')">√</button>
+<button class="func" onclick="addToDisplay('^')">x^y</button>
+<button class="func" onclick="addToDisplay('π')">π</button>
+<button class="func" onclick="addToDisplay('e')">e</button>
+<!-- Numbers and Basic Operators -->
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="delete" onclick="deleteChar()">⌫</button>
+<button class="operator" onclick="addToDisplay('%')">%</button>
+<button class="operator" onclick="addToDisplay('/')">/</button>
+<button onclick="addToDisplay('7')">7</button>
+<button onclick="addToDisplay('8')">8</button>
+<button onclick="addToDisplay('9')">9</button>
+<button class="operator" onclick="addToDisplay('*')">×</button>
+<button onclick="addToDisplay('4')">4</button>
+<button onclick="addToDisplay('5')">5</button>
+<button onclick="addToDisplay('6')">6</button>
+<button class="operator" onclick="addToDisplay('-')">-</button>
+<button onclick="addToDisplay('1')">1</button>
+<button onclick="addToDisplay('2')">2</button>
+<button onclick="addToDisplay('3')">3</button>
+<button class="operator" onclick="addToDisplay('+')">+</button>
+<button onclick="addToDisplay('0')">0</button>
+<button onclick="addToDisplay('.')">.</button>
+<button onclick="addToDisplay('(')">(</button>
+<button onclick="addToDisplay(')')">)</button>
+<button class="equals" onclick="calculate()" colspan="2">=</button>
+</div>
+</div>
+</div>
+</body>
+<script>
+    function addToDisplay(value) {
+document.getElementById('result').value += value;
+}
+function clearDisplay() {
+document.getElementById('result').value = '';
+}
+function deleteChar() {
+let display = document.getElementById('result');
+display.value = display.value.slice(0, -1);
+}
+function calculate() {
+try {
+let expression = document.getElementById('result').value;
+expression = expression.replace(/√/g, 'Math.sqrt');
+expression = expression.replace(/π/g, Math.PI);
+expression = expression.replace(/e/g, Math.E);
+expression = expression.replace(/\^/g, '**');
+expression = expression.replace(/log/g, 'Math.log10');
+expression = expression.replace(/ln/g, 'Math.log');
+let result = eval(expression);
+document.getElementById('result').value = result;
+} catch (error) {
+document.getElementById('result').value = 'Error';
+}
+}
+</script>
+</html>

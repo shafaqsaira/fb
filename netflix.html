@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #101010;
+      color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: white;
+      position: absolute;
+      width: 100%;
+      top: 0;
+    }
+
+    .navbar img {
+      width: 120px;
+    }
+
+    .navbar button {
+      background: #e50914;
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: url('https://assets.nflxext.com/ffe/siteui/vlv3/6e5409a1-5479-4979-bdfd-fb3f5b9e6636/16a5bb69-0c4f-4037-b748-991690dd54cf/PK-en-20230821-popsignuptwoweeks-perspective_alpha_website_medium.jpg') 
+        no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .hero p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .hero input {
+      padding: 12px;
+      width: 60%;
+      max-width: 400px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .hero button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background: #e50914;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Features Section */
+    .features {
+      background: #000;
+      padding: 50px 20px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .feature img {
+      width: 45%;
+      border-radius: 10px;
+    }
+
+    .feature div {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .feature h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .feature p {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix Logo">
+    <button>Sign In</button>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Unlimited movies, TV shows, and more</h1>
+      <h2>Watch anywhere. Cancel anytime.</h2>
+      <p>Ready to watch? Enter your email to create or restart your membership.</p>
+      <input type="email" placeholder="Email address">
+      <button>Get Started &gt;</button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature">
+      <div>
+        <h3>Enjoy on your TV</h3>
+        <p>Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+      </div>
+      <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="TV">
+    </div>
+
+    <div class="feature">
+      <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" alt="Mobile">
+      <div>
+        <h3>Download your shows to watch offline</h3>
+        <p>Save your favorites easily and always have something to watch.</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
